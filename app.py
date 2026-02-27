@@ -21,5 +21,23 @@ messages = [
     HumanMessage(content="We are building an AI system for processing medical insurance claims."),
     HumanMessage(content="What are the main risks in this system?")
 ]
-
+i
 print("Response with a sructured Message: ", llm_openai.invoke(messages).content)
+
+
+"""
+Reflection:
+
+1. Why did string-based invocation fail?
+    String-based invocation give proper context to the LLM. 
+    No history of previous conversations without specifying in the current request.
+     
+2. Why does message-based invocation work?
+    Message-based invocation provides a structured context to the LLM by telling the Roles and responsibilities as a pre-context.
+    The entire message acts as a context and so all HumanMessages are considers history, like above with 2 HumanMessages.
+    
+3. What would break in a production AI system if we ignore message history?
+    LLM assumes each conversation as an independent conversation
+    Cannot provide correct answers when questioned based on previous conversation.
+        
+"""
